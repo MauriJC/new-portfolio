@@ -37,12 +37,14 @@ const ContactSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.5 }}
         >
-          <div className="flex flex-col items-center justify-center gap-2 rounded-lg px-6 py-3 font-bold transition hover:scale-105 hover:bg-[#ffffff4d]">
+          <a
+            href="mailto:xaviermauricio33@gmail.com"
+            className="flex flex-col items-center justify-center gap-2 rounded-lg px-6 py-3 font-bold transition hover:scale-105 hover:bg-[#ffffff4d]"
+            aria-label="Send me an email"
+          >
             Email me
-            <a href="mailto:xaviermauricio33@gmail.com" aria-label="Send me an email">
-              <EmailLogo className="h-10 transition hover:scale-115" />
-            </a>
-          </div>
+            <EmailLogo className="h-10 transition hover:scale-115" />
+          </a>
 
           <Link
             href="/CV Chaile Mauricio Javier - Developer.pdf"
@@ -54,29 +56,27 @@ const ContactSection = () => {
             <DownloadLogo className="h-10" />
           </Link>
 
-          <div className="flex flex-col items-center justify-center gap-2 rounded-lg px-6 py-3 font-bold transition hover:scale-105 hover:bg-[#ffffff4d]">
+          <a
+            href="https://www.linkedin.com/in/mauriciojavierchaile"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center justify-center gap-2 rounded-lg px-6 py-3 font-bold transition hover:scale-105 hover:bg-[#ffffff4d]"
+            aria-label="Visit my LinkedIn profile"
+          >
             LinkedIn
-            <a
-              href="https://www.linkedin.com/in/mauriciojavierchaile"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit my LinkedIn profile"
-            >
-              <LinkedInLogo className="h-10 transition hover:scale-115"></LinkedInLogo>
-            </a>
-          </div>
+            <LinkedInLogo className="h-10 transition hover:scale-115"></LinkedInLogo>
+          </a>
 
-          <div className="flex flex-col items-center justify-center gap-2 rounded-lg px-6 py-3 font-bold transition hover:scale-105 hover:bg-[#ffffff4d]">
+          <a
+            href="https://github.com/MauriJC"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-col items-center justify-center gap-2 rounded-lg px-6 py-3 font-bold transition hover:scale-105 hover:bg-[#ffffff4d]"
+            aria-label="Visit my GitHub profile"
+          >
             GitHub
-            <a
-              href="https://github.com/MauriJC"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit my GitHub profile"
-            >
-              <GitHubLogo className="h-10 transition hover:scale-115"></GitHubLogo>
-            </a>
-          </div>
+            <GitHubLogo className="h-10 transition hover:scale-115"></GitHubLogo>
+          </a>
         </motion.div>
       </div>
     </section>
