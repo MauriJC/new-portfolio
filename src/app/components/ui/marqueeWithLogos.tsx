@@ -36,18 +36,24 @@ const technologies: Technology[] = [
 
 const MarqueeWithLogos: React.FC = () => {
   return (
-    <div className="marquee relative z-30 flex h-[50vh] flex-col items-center gap-4 md:text-xl">
-      <h2>Technologies I use</h2>
+    <div className="marquee relative z-30 w-full py-8">
+      <h2 className="mb-6 text-center md:text-xl">Technologies I use</h2>
       <div
         className="marquee-track"
-        style={{ '--num-items': technologies.length * 2 } as React.CSSProperties}
+        style={{ '--num-items': technologies.length } as React.CSSProperties}
       >
-        {[...technologies, ...technologies].map((tech, idx) => (
-          <div key={idx} className="marquee-item flex flex-col gap-4">
-            <p className="text-xs font-bold lg:text-base">{tech.name}</p>
-            <tech.Logo />
-          </div>
-        ))}
+        {[0, 1].map((copy) =>
+          technologies.map((tech) => (
+            <div
+              key={`${copy}-${tech.name}`}
+              className="marquee-item flex flex-col gap-4"
+              aria-hidden={copy === 1 || undefined}
+            >
+              <p className="text-xs font-bold lg:text-base">{tech.name}</p>
+              <tech.Logo />
+            </div>
+          )),
+        )}
       </div>
     </div>
   );

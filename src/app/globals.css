@@ -125,28 +125,42 @@ html {
   }
 }
 
+#about,
+#projects,
+#experience,
+#contact {
+  scroll-margin-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
 .marquee {
   max-width: 100%;
   overflow: hidden;
-  --speed: 25s;
-  --item-width: 10%;
+  --speed: 30s;
+  --item-width: clamp(7.5rem, 22vw, 11rem);
   --item-gap: 1rem;
-  --num-items: 5;
-
-  --single-slide-speed: calc(var(--speed) / var(--num-items));
-  --item-width-plus-gap: calc(var(--item-width) + var(--item-gap));
-  --track-width: calc(var(--item-width-plus-gap) * var(--num-items));
+  --num-items: 12;
 }
 
 .marquee-track {
   display: flex;
+  width: max-content;
   gap: var(--item-gap);
   animation: marquee-move var(--speed) linear infinite;
 }
 
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
 .marquee-item {
   width: var(--item-width);
-  aspect-ratio: 1/1.2;
+  aspect-ratio: 1 / 1.2;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -154,7 +168,6 @@ html {
   background-color: rgba(255, 255, 255, 0.1);
   color: #fff;
   flex-shrink: 0;
-  /* Evita que los ítems se reduzcan */
 }
 
 .marquee-item svg {
@@ -163,11 +176,15 @@ html {
 }
 
 @keyframes marquee-move {
-  0% {
-    transform: translateX(0);
+  to {
+    transform: translateX(calc((var(--item-width) + var(--item-gap)) * var(--num-items) * -1));
   }
+}
 
-  100% {
-    transform: translateX(-100%);
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-text-track,
+  .text-neon-glow-animated {
+    animation: none;
   }
 }

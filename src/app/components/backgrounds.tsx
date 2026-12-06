@@ -15,19 +15,19 @@ const Backgrounds = ({ scrollYProgress }: BackgroundsProps) => {
     <>
       <motion.img
         src="/images/background2.webp"
-        alt="fondo 1"
+        alt=""
         className="fixed top-0 left-0 z-0 h-full w-full object-cover"
         style={{ opacity: opacityBg1 }}
       />
       <motion.img
         src="/images/black.webp"
-        alt="fondo 2"
+        alt=""
         className="fixed top-0 left-0 z-0 h-full w-full object-cover"
         style={{ opacity: opacityBg2 }}
       />
       <motion.img
         src="/images/bg4.webp"
-        alt="fondo 3"
+        alt=""
         className="fixed top-0 left-0 z-0 h-full w-full object-cover"
         style={{ opacity: opacityBg3 }}
       />

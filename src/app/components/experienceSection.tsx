@@ -1,11 +1,14 @@
-import { motion } from 'framer-motion';
+'use client';
+
+import { motion, useReducedMotion } from 'framer-motion';
+import { useReveal } from '../utils/useReveal';
 
 const ExperienceSection = () => {
+  const reveal = useReveal('y', 32, 0.5);
+  const reduce = useReducedMotion();
+
   return (
-    <section
-      id="experience"
-      className="relative z-10 mx-auto h-screen w-full max-w-5xl px-4 sm:px-6"
-    >
+    <section id="experience" className="relative z-10 mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
       <h2 className="text-center text-2xl font-bold sm:text-4xl">Work Experience</h2>
       <div className="space-y-5 sm:space-y-8">
         {[
@@ -41,14 +44,11 @@ const ExperienceSection = () => {
           <motion.div
             key={index}
             className="mt-4"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{ x: 10 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ amount: 0.3, once: true }}
+            {...reveal}
+            whileHover={reduce ? undefined : { x: 10 }}
           >
             <h3 className="text-md font-semibold sm:text-xl">{exp.company}</h3>
-            <p className="mb-0 text-sm text-gray-500">{exp.role}</p>
+            <p className="mb-0 text-sm text-[#d6d6d6]">{exp.role}</p>
             <p className="mb-1 text-sm sm:text-base">
               <strong>Technologies:</strong> {exp.technologies}
             </p>

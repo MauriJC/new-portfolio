@@ -3,39 +3,35 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { DownloadLogo, EmailLogo, GitHubLogo, LinkedInLogo } from './ui/logos';
+import { useReveal } from '../utils/useReveal';
 
 const ContactSection = () => {
+  const reveal = useReveal('y', 30, 0.5);
+
   return (
     <section
       id="contact"
-      className="bg-transparent-to-b relative z-30 flex h-screen items-center justify-center px-6 py-20 text-white"
+      className="bg-transparent-to-b relative z-30 flex min-h-svh items-center justify-center px-6 py-20 text-white"
     >
       <div className="mx-auto max-w-xl text-center">
         <h2 className="mb-10 text-center text-6xl font-bold">Contact</h2>
-        <motion.h2
-          className="mb-4 text-4xl font-bold"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <motion.p {...reveal} className="mb-4 text-4xl font-bold">
           Let&apos;s Work Together
-        </motion.h2>
+        </motion.p>
 
         <motion.p
-          className="mb-8 text-gray-300"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
+          {...reveal}
+          transition={{ ...reveal.transition, delay: reveal.initial === false ? 0 : 0.2 }}
+          className="mb-8"
         >
           I&apos;m currently open to work opportunities — whether it&apos;s a full-time role,
           freelance collaboration or just a chat about tech.
         </motion.p>
 
         <motion.div
+          {...reveal}
+          transition={{ ...reveal.transition, delay: reveal.initial === false ? 0 : 0.4 }}
           className="flex flex-col items-center justify-around gap-6 sm:flex-row"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.5 }}
         >
           <a
             href="mailto:xaviermauricio33@gmail.com"

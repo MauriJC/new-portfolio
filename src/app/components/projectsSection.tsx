@@ -117,15 +117,12 @@ const projects: Project[] = [
 
 const ProjectsSection = () => {
   return (
-    <section className="relative z-30 flex h-[150vh] w-full flex-col" id="projects">
-      <div className="h-screen">
-        <h2 className="text-center text-[clamp(2rem,10vw,4rem)] text-white">Projects</h2>
-        <div className="flex flex-row justify-between gap-4">
-          <ProjectList projects={projects} />
-        </div>
+    <section className="relative z-30 flex w-full flex-col py-16" id="projects">
+      <h2 className="mb-8 text-center text-[clamp(2rem,8vw,4rem)] text-white">Projects</h2>
+      <ProjectList projects={projects} />
+      <div className="mt-16">
+        <MarqueeWithLogos />
       </div>
-
-      <MarqueeWithLogos />
     </section>
   );
 };
