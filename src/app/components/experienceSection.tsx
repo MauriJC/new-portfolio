@@ -13,32 +13,52 @@ const ExperienceSection = () => {
       <div className="space-y-5 sm:space-y-8">
         {[
           {
-            company: 'ASZ Software',
-            role: 'Fullstack Developer · Jan 2025 - Present',
-            technologies: 'Next.js · TailwindCSS · PostgreSQL · Shadcn UI',
+            company: 'Norientis',
+            role: 'Founder · Aug 2026 - Present',
+            technologies: 'Custom software · Websites · Workflow automation · Applied AI',
             description:
-              'I built the landing page and core authentication features for a software startup. This included user registration, login, and the ability to save favorite articles to a PostgreSQL database.',
+              'I founded Norientis to help local businesses replace manual, scattered processes with simple digital tools. I designed and built norientis.com and defined the offering: custom systems for clients, appointments, and inventory, plus websites, landing pages, workflow automation, and applied AI.',
           },
           {
-            company: 'PCN - Programa con Nosotros',
-            role: 'Open Source Contributor · Nov 2024 - Present',
-            technologies: 'Next.js · TailwindCSS · PostgreSQL · Shadcn UI',
+            company: 'Reingenio',
+            role: 'Software Developer · Jun 2025 - Present',
+            technologies: 'Next.js · NestJS · React Native · MySQL · TypeORM · Zod · Jest',
             description:
-              'Contributed to the development of the official website for this programming community. Focused on UI components and best practices for collaborative open-source development.',
+              'I build and maintain full-stack features for APTO across its web, API, and mobile apps. I design REST endpoints, DTOs, services, and database models, integrated an LLM as OCR with responses validated by Zod, and write unit, integration, and end-to-end tests with Jest.',
           },
           {
-            company: 'Telecommunications Cooperative',
-            role: 'Fullstack Developer (Freelance Project) · 2024',
-            technologies: 'React · Express.js · PostgreSQL · Expo · Material UI',
+            company: 'Dizenz',
+            role: 'Software Developer · Jan 2025 - Dec 2026',
+            technologies: 'Next.js · TypeScript · Shadcn UI · PostgreSQL · Prisma · NestJS · Jest',
             description:
-              'Designed and developed an internal CRM to manage customer claims and installation requests. Built a responsive web app and synchronized mobile app with real-time data handling.',
+              'I developed web application features with reusable, accessible UI components, collaborated on internal projects and the company website (dizenz.com), and wrote Jest tests while applying NestJS architecture and best practices.',
+          },
+          {
+            company: 'PCN - Programa Con Nosotros',
+            role: 'Full-Stack Developer Collaborator · Nov 2024 - Present',
+            technologies: 'Next.js · Prisma · PostgreSQL · Jest',
+            description: 'I contribute features and Jest tests to the PCN community website.',
+          },
+          {
+            company: 'Coop. Telefónica Sta. María Ltda.',
+            role: 'Full-Stack Developer · May 2024 - Oct 2024',
+            technologies: 'PostgreSQL · Express · React · Node.js · Expo · React Native',
+            description:
+              'I developed a web and mobile management system for claims and installations as part of university professional practice. I built responsive interfaces for multiple devices, aligned with accessibility guidelines.',
+          },
+          {
+            company: 'Freelancing',
+            role: 'Full-Stack Developer · Aug 2023 - Dec 2023',
+            technologies: 'Django · JavaScript',
+            description:
+              'I developed a client registration system for a local gym, improving document management and reducing reliance on paper records.',
           },
           {
             company: 'Sovos',
-            role: 'QA Engineer Intern · 2022',
-            technologies: 'Cypress · Jira · Zephyr · Manual/Automated Testing · React',
+            role: 'QA Intern · Jul 2022 - Jan 2023',
+            technologies: 'Cypress · Jira · Zephyr',
             description:
-              'Contributed to software quality assurance by designing and executing both manual and automated tests using Cypress. Created comprehensive test suites and documented test cases in Jira with the Zephyr plugin. Collaborated closely with developers to ensure front-end features built in React met functionality and reliability standards.',
+              'I conducted manual testing and automated frontend tests with Cypress, working in an Agile team with Jira and Zephyr.',
           },
         ].map((exp, index) => (
           <motion.div
