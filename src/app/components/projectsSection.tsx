@@ -102,6 +102,22 @@ const projects: Project[] = [
     videoUrl: '',
     imagesUrls: ['/images/projects/asz/ASZ.webp', '/images/projects/asz/ASZ2.webp'],
   },
+  {
+    id: 6,
+    name: 'YouTube Remote Control',
+    description:
+      'A phone remote for YouTube playing on another computer on the same network. A PWA sends play, pause, seek, volume, fullscreen, and open-video commands over WebSocket to a Node server that drives Chromium with Playwright, and mirrors live playback state.',
+    shortDescription: '',
+    technologies: ['TypeScript', 'Node.js', 'Fastify', 'WebSocket', 'Playwright', 'Vite'],
+    repoLink: 'https://github.com/MauriJC/remote-control',
+    videoUrl: '',
+    imagesUrls: [
+      '/images/projects/remote-control/1.webp',
+      '/images/projects/remote-control/2.webp',
+      '/images/projects/remote-control/3.webp',
+      '/images/projects/remote-control/4.webp',
+    ],
+  },
   /*   {
     id: 6,
     name: 'What the food?',
