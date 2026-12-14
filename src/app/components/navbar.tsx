@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { scrollToId } from '../utils/scrollToId';
+import { useActiveSection } from '../utils/useActiveSection';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
@@ -40,14 +41,13 @@ function SectionLinks({
 }
 
 const NavBar = () => {
-  const [selected, setSelected] = useState('');
+  const selected = useActiveSection(SECTIONS);
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
 
   const handleClick = (id: string) => {
     scrollToId(id, -80);
-    setSelected(id);
     setIsOpen(false);
   };
 
