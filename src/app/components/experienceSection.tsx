@@ -27,7 +27,7 @@ const ExperienceSection = () => {
               'I build and maintain full-stack features for APTO across its web, API, and mobile apps. I design REST endpoints, DTOs, services, and database models, integrated an LLM as OCR with responses validated by Zod, and write unit, integration, and end-to-end tests with Jest.',
           },
           {
-            company: 'Dizenz',
+            company: 'DIZENZ',
             role: 'Software Developer · Jan 2025 - Dec 2026',
             technologies: 'Next.js · TypeScript · Shadcn UI · PostgreSQL · Prisma · NestJS · Jest',
             description:
