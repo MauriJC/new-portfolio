@@ -1,16 +1,21 @@
 import {
   ReactLogo,
+  ReactNativeLogo,
   TailwindLogo,
   NextjsLogo,
   JSLogo,
   TSLogo,
   NodeLogo,
   PostgreSQLLogo,
+  MySQLLogo,
   PrismaLogo,
   DjangoLogo,
   GitLogo,
   ExpressLogo,
   NestLogo,
+  JestLogo,
+  ClaudeLogo,
+  CursorLogo,
 } from './logos';
 
 interface Technology {
@@ -21,17 +26,22 @@ interface Technology {
 // Array de tecnologías
 const technologies: Technology[] = [
   { name: 'React', Logo: ReactLogo },
+  { name: 'React Native', Logo: ReactNativeLogo },
   { name: 'TailwindCSS', Logo: TailwindLogo },
   { name: 'Next.js', Logo: NextjsLogo },
   { name: 'JavaScript', Logo: JSLogo },
   { name: 'TypeScript', Logo: TSLogo },
   { name: 'Node.js', Logo: NodeLogo },
   { name: 'PostgreSQL', Logo: PostgreSQLLogo },
+  { name: 'MySQL', Logo: MySQLLogo },
   { name: 'Prisma', Logo: PrismaLogo },
   { name: 'Django', Logo: DjangoLogo },
   { name: 'Git', Logo: GitLogo },
   { name: 'Express', Logo: ExpressLogo },
   { name: 'Nest', Logo: NestLogo },
+  { name: 'Jest', Logo: JestLogo },
+  { name: 'Claude', Logo: ClaudeLogo },
+  { name: 'Cursor', Logo: CursorLogo },
 ];
 
 const MarqueeWithLogos: React.FC = () => {
