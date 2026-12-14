@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import ImageLightbox from './imageLightbox';
 import { useDialog } from '../utils/useDialog';
 import { useReveal } from '../utils/useReveal';
 
@@ -29,17 +30,18 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
   const firstHalf = projects.slice(0, mid);
   const secondHalf = projects.slice(mid);
   const [currentImage, setCurrentImage] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (!selectedProject) return;
     setCurrentImage((prev) => (prev === selectedProject.imagesUrls.length - 1 ? 0 : prev + 1));
-  };
+  }, [selectedProject]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     if (!selectedProject) return;
     setCurrentImage((prev) => (prev === 0 ? selectedProject.imagesUrls.length - 1 : prev - 1));
-  };
+  }, [selectedProject]);
 
   useEffect(() => {
     setMounted(true);
@@ -47,6 +49,7 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
 
   useEffect(() => {
     setCurrentImage(0);
+    setLightboxOpen(false);
     if (selectedProject) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -107,15 +110,22 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
                     {selectedProject.name}
                   </h2>
                   <div className="relative mb-4 h-48 w-full">
-                    <motion.img
-                      key={selectedProject.imagesUrls[currentImage]}
-                      src={selectedProject.imagesUrls[currentImage]}
-                      alt={`${selectedProject.name}, image ${currentImage + 1} of ${selectedProject.imagesUrls.length}`}
-                      className="h-full w-full rounded object-cover"
-                      initial={{ opacity: reduce ? 1 : 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: reduce ? 0 : 0.5 }}
-                    />
+                    <button
+                      type="button"
+                      onClick={() => setLightboxOpen(true)}
+                      aria-label={`Enlarge image ${currentImage + 1} of ${selectedProject.imagesUrls.length}`}
+                      className="block h-full w-full cursor-zoom-in border-0 bg-transparent p-0"
+                    >
+                      <motion.img
+                        key={selectedProject.imagesUrls[currentImage]}
+                        src={selectedProject.imagesUrls[currentImage]}
+                        alt={`${selectedProject.name}, image ${currentImage + 1} of ${selectedProject.imagesUrls.length}`}
+                        className="h-full w-full rounded object-cover"
+                        initial={{ opacity: reduce ? 1 : 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: reduce ? 0 : 0.5 }}
+                      />
+                    </button>
                     <button
                       type="button"
                       onClick={handlePrev}
@@ -189,6 +199,17 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
           </AnimatePresence>,
           document.body,
         )}
+      {mounted && selectedProject && (
+        <ImageLightbox
+          open={lightboxOpen}
+          images={selectedProject.imagesUrls}
+          index={currentImage}
+          label={selectedProject.name}
+          onClose={() => setLightboxOpen(false)}
+          onPrev={handlePrev}
+          onNext={handleNext}
+        />
+      )}
     </>
   );
 }

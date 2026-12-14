@@ -37,7 +37,7 @@ const technologies: Technology[] = [
 const MarqueeWithLogos: React.FC = () => {
   return (
     <div className="marquee relative z-30 w-full py-8">
-      <h2 className="mb-6 text-center md:text-xl">Technologies I use</h2>
+      <h2 className="mb-6 text-center text-2xl font-bold">Technologies I use</h2>
       <div
         className="marquee-track"
         style={{ '--num-items': technologies.length } as React.CSSProperties}
